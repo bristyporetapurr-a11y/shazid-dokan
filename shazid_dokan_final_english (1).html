@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f4f8ff">
+<meta name="description" content="Shazid Dokan — discover smartphones and laptops, compare specifications, and explore featured devices.">
+<title>Shazid Dokan | Smartphones & Laptops</title>
+<style>
+:root{--ink:#17243b;--muted:#65748d;--blue:#456fe8;--cyan:#35b9c9;--pale:#edf4ff;--line:#e2eaf5;--white:#fff;--bg:#f5f8fd;--shadow:0 16px 45px rgba(45,76,130,.11)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;overflow-x:hidden}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;overflow-x:hidden}a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit}button{cursor:pointer}img{max-width:100%;display:block}
+.announcement{background:#eaf2ff;color:#4f6386;text-align:center;padding:9px 12px;font-size:13px}
+header{height:76px;padding:0 6%;display:flex;align-items:center;justify-content:space-between;background:#ffffffed;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:30;backdrop-filter:blur(14px)}
+.logo{font-weight:900;letter-spacing:.4px;font-size:24px;color:#315bd0}.logo span{color:var(--cyan)}
+nav{display:flex;align-items:center;gap:27px}nav a{font-size:14px;font-weight:700;color:#52627c}nav a:hover{color:var(--blue)}.menu-btn{display:none;border:1px solid var(--line);background:white;border-radius:11px;padding:8px 12px;font-size:21px}
+.hero-wrap{padding:28px 5% 10px}.hero{position:relative;max-width:1450px;min-height:450px;margin:auto;border-radius:30px;overflow:hidden;background:linear-gradient(115deg,#e8efff,#f5fbff 55%,#e4f8f8);box-shadow:var(--shadow)}
+.slides{position:absolute;inset:0}.slide{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:45px 7%;opacity:0;transform:translateX(24px);transition:opacity .7s ease,transform .7s ease;pointer-events:none}.slide.active{opacity:1;transform:translateX(0);pointer-events:auto}
+.hero-copy{position:relative;z-index:2}.eyebrow{display:inline-block;padding:8px 14px;border-radius:30px;background:white;border:1px solid #dce7ff;color:#496bd0;font-size:12px;font-weight:800;letter-spacing:1px}.hero h1{font-size:clamp(34px,4.7vw,60px);line-height:1.08;margin:18px 0 13px;letter-spacing:-1.5px}.hero h1 span{color:var(--blue)}.hero p{font-size:17px;line-height:1.7;color:var(--muted);max-width:500px;margin:0 0 24px}.primary{display:inline-flex;align-items:center;justify-content:center;padding:13px 22px;border:0;border-radius:12px;background:linear-gradient(100deg,#456fe8,#668af0);color:white;font-weight:800;box-shadow:0 9px 22px #456fe83b}
+.hero-visual{height:350px;display:flex;align-items:center;justify-content:center;position:relative}.hero-visual:before{content:"";position:absolute;width:min(88%,370px);aspect-ratio:1;border-radius:50%;background:linear-gradient(135deg,#d9e6ff,#d9f7f5);box-shadow:inset 0 0 35px white}.hero-visual img{position:relative;z-index:1;width:94%;height:320px;object-fit:contain;filter:drop-shadow(0 22px 18px #52658b35);animation:float 4s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-12px) rotate(2deg)}}
+.hero-controls{position:absolute;left:7%;bottom:22px;display:flex;gap:9px;z-index:4}.dot{width:9px;height:9px;border:0;border-radius:20px;background:#b9c6e3;padding:0}.dot.active{width:27px;background:var(--blue)}.hero-arrows{position:absolute;right:25px;bottom:17px;display:flex;gap:8px;z-index:4}.hero-arrows button{width:40px;height:40px;border:1px solid #dce4f4;border-radius:50%;background:#ffffffdf;color:var(--blue);font-size:22px}
+.features{max-width:1200px;margin:22px auto 0;display:grid;grid-template-columns:repeat(3,1fr);gap:13px}.feature{background:white;border:1px solid var(--line);border-radius:16px;padding:15px 17px;display:flex;align-items:center;gap:12px;box-shadow:0 5px 18px #24395f08}.feature-icon{width:43px;height:43px;border-radius:13px;background:#edf3ff;display:grid;place-items:center;font-size:22px}.feature b{display:block;font-size:14px}.feature small{color:var(--muted);font-size:12px}
+.section{max-width:1500px;margin:auto;padding:55px 6%}.section-head{display:flex;justify-content:space-between;align-items:end;gap:15px;margin-bottom:18px}.section h2{font-size:30px;letter-spacing:-.5px;margin:0}.section-head p,.subcopy{margin:5px 0 0;color:var(--muted);line-height:1.65}
+.filters{display:flex;gap:9px;flex-wrap:wrap;margin:20px 0 15px}.filters button{border:1px solid #dce4f2;background:white;color:#586782;border-radius:30px;padding:9px 17px;font-weight:700}.filters button.active,.filters button:hover{background:var(--blue);color:white;border-color:var(--blue)}
+.search{width:100%;max-width:470px;padding:13px 16px;border:1px solid #dce4f2;background:white;border-radius:12px;outline:none;margin:4px 0 22px}.search:focus,.field:focus{border-color:#7894ef;box-shadow:0 0 0 3px #496fe81a}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:17px}.card{min-width:0;background:white;border:1px solid var(--line);border-radius:19px;padding:13px;box-shadow:0 5px 20px #24395f08;transition:.25s;cursor:pointer;position:relative;overflow:hidden}.card:hover{transform:translateY(-5px);box-shadow:var(--shadow);border-color:#cbd7ff}
+.photo{height:190px;background:linear-gradient(145deg,#f5f8ff,#edf5fb);border-radius:14px;display:grid;place-items:center;overflow:hidden}.photo img{width:100%;height:100%;object-fit:contain;padding:9px;transition:transform .4s}.card:hover .photo img{transform:scale(1.05)}
+.tag{display:inline-block;margin-top:12px;padding:4px 10px;border-radius:20px;background:#eef3ff;color:#496fe8;font-size:11px;font-weight:800}.card h3{font-size:16px;line-height:1.35;margin:8px 0 5px;min-height:42px}.price{font-size:20px;color:#315bd3;font-weight:900}.spec{font-size:12px;color:var(--muted);margin:5px 0 12px}.view{width:100%;border:0;border-radius:10px;background:#edf2ff;color:#3f62d0;padding:10px;font-weight:800}.view:hover{background:var(--blue);color:white}.stock{display:inline-block;font-size:11px;font-weight:800;color:#16845b;background:#e8f8f0;padding:4px 8px;border-radius:20px;margin-left:5px}.stock.no{color:#a66a12;background:#fff5df}.empty{grid-column:1/-1;text-align:center;padding:38px;color:var(--muted);background:white;border:1px dashed #cbd6e7;border-radius:16px}
+.ad-panel{background:linear-gradient(130deg,#edf3ff,#effbfc);border:1px solid #dce8f8;border-radius:25px;padding:28px;box-shadow:var(--shadow)}.ad-intro{max-width:760px}.ad-intro p{color:var(--muted);line-height:1.7}.ad-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:20px}.field-wrap{display:flex;flex-direction:column;gap:7px}.field-wrap.full{grid-column:1/-1}.field-wrap label{font-size:13px;font-weight:800;color:#425575}.field{width:100%;padding:12px 13px;border:1px solid #d8e2f0;border-radius:11px;background:white;color:var(--ink);outline:none}.field textarea{min-height:100px;resize:vertical}.upload-box{background:#fff;border:1px dashed #9db2da;border-radius:13px;padding:16px}.upload-box input{width:100%}.hint{font-size:12px;color:var(--muted);margin:7px 0 0}.preview-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px;margin-top:12px}.preview{height:100px;background:#f4f7fc;border:1px solid var(--line);border-radius:10px;overflow:hidden}.preview img{width:100%;height:100%;object-fit:cover}.submit-row{display:flex;align-items:center;gap:13px;flex-wrap:wrap}.submit-btn{border:0;border-radius:12px;padding:13px 22px;background:linear-gradient(100deg,#456fe8,#668af0);color:white;font-weight:800}.form-status{font-size:13px;color:#16845b}
+.user-ads{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:22px}.ad-card{background:white;border:1px solid var(--line);border-radius:16px;padding:12px;overflow:hidden}.ad-gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:5px}.ad-gallery img{width:100%;height:125px;object-fit:cover;border-radius:8px;background:#eef3fa}.ad-gallery img:first-child{grid-column:1/-1;height:180px}.ad-card h3{margin:12px 0 4px}.ad-card p{margin:5px 0;color:var(--muted);font-size:13px;line-height:1.5}.ad-actions{display:flex;gap:8px;margin-top:10px}.ad-actions button{border:1px solid var(--line);background:#f5f8ff;border-radius:9px;padding:8px 10px;color:#4563b4;font-size:12px;font-weight:700}
+.about{background:linear-gradient(120deg,#eaf0ff,#e9f9fa);border-radius:24px;padding:30px}.about p{color:#5f6e87;font-size:15px;line-height:1.8}.about strong{color:#355bd0}.modal{display:none;position:fixed;inset:0;background:#17233bc9;z-index:60;overflow:auto;padding:18px}.modalbox{max-width:760px;margin:25px auto;background:white;border-radius:22px;padding:24px;box-shadow:0 25px 80px #101a3455}.close{float:right;border:0;background:#eef2fa;border-radius:9px;padding:8px 13px;color:#43516b}.bigimage{width:100%;height:280px;object-fit:contain;background:#f3f6fc;border-radius:14px;margin:10px 0}table{width:100%;border-collapse:collapse;margin:15px 0}td{padding:10px;border-bottom:1px solid var(--line)}td:first-child{color:#496fe8;font-weight:700;width:35%}.footer{background:#202e4d;color:#eaf0ff;text-align:center;padding:36px 15px;margin-top:30px}.footer .logo{color:white}.footer p{color:#c4cde0;line-height:1.7;margin:8px auto;max-width:780px}.footer .copyright{font-size:12px;color:#aebbd4;margin-top:18px}
+@media(max-width:1100px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.user-ads{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){
+ header{height:66px;padding:0 4%}.logo{font-size:21px}.menu-btn{display:block}nav{display:none;position:absolute;left:0;right:0;top:65px;padding:16px 5%;background:white;border-bottom:1px solid var(--line);box-shadow:0 12px 20px #24395f12;flex-direction:column;align-items:flex-start;gap:15px}nav.open{display:flex}
+ .hero-wrap{padding:14px 3% 8px}.hero{min-height:560px;border-radius:22px}.slide{grid-template-columns:1fr;padding:27px 7% 52px;align-content:start;text-align:center}.hero h1{font-size:34px;margin:13px 0 8px}.hero p{font-size:14px;margin:0 auto 16px}.hero-visual{height:250px;grid-row:2}.hero-visual img{height:230px}.hero-visual:before{width:225px}.hero-controls{left:50%;transform:translateX(-50%);bottom:17px}.hero-arrows{right:12px;bottom:12px}
+ .features{grid-template-columns:1fr;gap:9px;margin:13px 3%}.feature{padding:11px 14px}.section{padding:37px 4%}.section h2{font-size:25px}.section-head{display:block}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card{padding:9px;border-radius:15px}.photo{height:140px}.card h3{font-size:13px;min-height:36px}.price{font-size:17px}.spec{font-size:11px}.view{font-size:12px;padding:9px 5px}.filters button{padding:8px 12px;font-size:12px}.search{max-width:none}
+ .ad-panel{padding:17px}.ad-form{grid-template-columns:1fr}.field-wrap.full{grid-column:auto}.preview-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}.preview{height:62px}.user-ads{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.ad-card{padding:8px}.ad-gallery img{height:75px}.ad-gallery img:first-child{height:115px}.ad-card h3{font-size:14px}.ad-card p{font-size:11px}.ad-actions{flex-wrap:wrap}
+ .about{padding:21px}.modal{padding:8px}.modalbox{padding:15px;margin:12px auto}.bigimage{height:210px}
+}
+@media(max-width:380px){.grid,.user-ads{grid-template-columns:1fr}.photo{height:185px}.hero{min-height:525px}.hero h1{font-size:29px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="announcement">Welcome to Shazid Dokan — Your destination for smart technology.</div>
+<header>
+  <a class="logo" href="#home">SHAZID <span>DOKAN</span></a>
+  <button class="menu-btn" id="menuBtn" aria-label="Open navigation">☰</button>
+  <nav id="nav">
+    <a href="#home">Home</a><a href="#products">Phones</a><a href="#products" onclick="setCategory('Laptop')">Laptops</a><a href="#products" onclick="setCategory('Available')">Available</a><a href="#about">About</a><a href="#advertise">Post an Ad</a>
+  </nav>
+</header>
+<main id="home">
+  <div class="hero-wrap">
+    <section class="hero" aria-label="Featured devices">
+      <div class="slides" id="slides"></div>
+      <div class="hero-controls" id="dots"></div>
+      <div class="hero-arrows"><button type="button" onclick="changeSlide(-1)" aria-label="Previous slide">‹</button><button type="button" onclick="changeSlide(1)" aria-label="Next slide">›</button></div>
+    </section>
+    <div class="features">
+      <div class="feature"><div class="feature-icon">📱</div><div><b>Smartphone Collection</b><small>Explore popular phone models</small></div></div>
+      <div class="feature"><div class="feature-icon">💻</div><div><b>Laptop Collection</b><small>Devices for work, study and play</small></div></div>
+      <div class="feature"><div class="feature-icon">🛍️</div><div><b>Your Product Showcase</b><small>Publish your own product advertisements</small></div></div>
+    </div>
+  </div>
+
+  <section class="section" id="products">
+    <div class="section-head"><div><h2>Explore Devices</h2><p>Find a device that fits your needs and budget.</p></div></div>
+    <div class="filters">
+      <button class="active" data-cat="All" onclick="setCategory('All')">All Products</button>
+      <button data-cat="Phone" onclick="setCategory('Phone')">Smartphones</button>
+      <button data-cat="Laptop" onclick="setCategory('Laptop')">Laptops</button>
+      <button data-cat="Available" onclick="setCategory('Available')">Available</button>
+    </div>
+    <input class="search" id="search" placeholder="Search by brand or model..." oninput="renderProducts()" aria-label="Search products">
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section class="section" id="advertise">
+    <div class="ad-panel">
+      <div class="ad-intro">
+        <h2>Advertise Your Product</h2>
+        <p>Have a phone or laptop to promote? Add your own product below with up to five photos, model details, price and configuration. Your advertisement will appear in the showcase below and remain saved in this browser on this device.</p>
+      </div>
+      <form id="adForm" class="ad-form">
+        <div class="field-wrap"><label for="adBrand">Brand</label><input class="field" id="adBrand" required maxlength="40" placeholder="e.g. Apple, HP, Dell"></div>
+        <div class="field-wrap"><label for="adModel">Model Name</label><input class="field" id="adModel" required maxlength="70" placeholder="e.g. MacBook Air M4"></div>
+        <div class="field-wrap"><label for="adCategory">Product Type</label><select class="field" id="adCategory"><option>Smartphone</option><option>Laptop</option><option>Tablet</option><option>Other</option></select></div>
+        <div class="field-wrap"><label for="adPrice">Price (BDT)</label><input class="field" id="adPrice" class="field" type="number" min="0" step="1" placeholder="e.g. 95000"></div>
+        <div class="field-wrap"><label for="adConfig">Configuration</label><input class="field" id="adConfig" required maxlength="160" placeholder="e.g. Core i7 · 16GB RAM · 1TB SSD"></div>
+        <div class="field-wrap"><label for="adAvailability">Availability</label><select class="field" id="adAvailability"><option>Available</option><option>Limited Stock</option><option>Pre-order</option><option>Sold Out</option></select></div>
+        <div class="field-wrap full"><label for="adDescription">Product Description</label><textarea class="field" id="adDescription" rows="3" maxlength="600" placeholder="Write a short description, condition, warranty or contact details..."></textarea></div>
+        <div class="field-wrap full"><label for="adPhotos">Upload up to 5 product photos</label><div class="upload-box"><input id="adPhotos" type="file" accept="image/*" multiple><p class="hint">Choose up to five different photos. JPG, PNG or WebP images are supported. Photos are stored locally in this browser; they are not uploaded to an online server.</p><div class="preview-grid" id="photoPreview"></div></div></div>
+        <div class="field-wrap full"><div class="submit-row"><button class="submit-btn" type="submit">Publish Advertisement</button><span class="form-status" id="formStatus" role="status"></span></div></div>
+      </form>
+    </div>
+    <div class="section-head" style="margin-top:28px"><div><h2>Community Product Ads</h2><p>Your manually added products will appear here.</p></div></div>
+    <div class="user-ads" id="userAds"></div>
+  </section>
+
+  <section class="section" id="about">
+    <div class="about">
+      <h2>About Shazid Dokan</h2>
+      <p><strong>Shazid Dokan</strong> is a simple and welcoming place to discover smartphones and laptops. We bring product highlights, configurations and featured devices together in one clean experience, helping technology lovers explore their next device with confidence.</p>
+      <p>Browse the collection, check availability, and use the advertisement form to showcase your own products. Product photos, prices and specifications should always be checked with the seller before making a purchase.</p>
+    </div>
+  </section>
+</main>
+<footer class="footer">
+  <div class="logo">SHAZID <span>DOKAN</span></div>
+  <p><strong>Smart Choice. Better Technology. A Better Everyday.</strong></p>
+  <p>Discover devices, compare the essentials and showcase the technology you love. Shazid Dokan is built to make your search for smartphones and laptops simple, clear and enjoyable.</p>
+  <p class="copyright">© <span id="year"></span> Shazid Dokan. All rights reserved.</p>
+</footer>
+
+<div class="modal" id="modal" onclick="if(event.target===this)closeModal()"><div class="modalbox"><button class="close" onclick="closeModal()">Close ✕</button><div id="details"></div></div></div>
+
+<script>
+const fallbackSvg = (label) => 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="900" height="620"><defs><linearGradient id="g" x2="1" y2="1"><stop stop-color="#e5efff"/><stop offset="1" stop-color="#e0f8f7"/></linearGradient></defs><rect width="100%" height="100%" rx="28" fill="url(#g)"/><rect x="330" y="100" width="240" height="360" rx="28" fill="#fff" stroke="#8da8d9" stroke-width="10"/><rect x="350" y="125" width="200" height="305" rx="15" fill="#d9e6fb"/><text x="450" y="520" text-anchor="middle" font-family="Arial" font-size="28" font-weight="700" fill="#4668b9">${label}</text></svg>`);
+const products = [
+ {brand:"Samsung",name:"Galaxy S26 Ultra",kind:"Phone",price:189999,ram:"12GB",storage:"256GB",display:"6.9-inch AMOLED",chip:"Snapdragon",availability:"Available",image:"https://images.unsplash.com/photo-1511709268805-1e6f7f0a0c6a?auto=format&fit=crop&w=1000&q=85"},
+ {brand:"Apple",name:"iPhone 17 Pro Max",kind:"Phone",price:199999,ram:"12GB",storage:"256GB",display:"6.9-inch OLED",chip:"A-series chip",availability:"Available",image:"https://images.unsplash.com/photo-1592750475338-74b7b21085ab?auto=format&fit=crop&w=1000&q=85"},
+ {brand:"Xiaomi",name:"Redmi Note Pro Series",kind:"Phone",price:44999,ram:"8GB",storage:"256GB",display:"AMOLED",chip:"Snapdragon",availability:"Available",image:"https://images.unsplash.com/photo-1598327105666-5b89351aff97?auto=format&fit=crop&w=1000&q=85"},
+ {brand:"Vivo",name:"V Series Smartphone",kind:"Phone",price:69999,ram:"12GB",storage:"256GB",display:"AMOLED",chip:"MediaTek",availability:"Available",image:"https://images.unsplash.com/photo-1512499617640-c74ae3a79d37?auto=format&fit=crop&w=1000&q=85"},
+ {brand:"ASUS",name:"Vivobook OLED 15",kind:"Laptop",price:89999,ram:"16GB",storage:"512GB SSD",display:"15.6-inch OLED",chip:"Intel Core i5",availability:"Available",image:"https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=1000&q=85"},
+ {brand:"Lenovo",name:"IdeaPad Slim 5",kind:"Laptop",price:104999,ram:"16GB",storage:"512GB SSD",display:"14-inch WUXGA",chip:"AMD Ryzen 7",availability:"Available",image:"https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?auto=format&fit=crop&w=1000&q=85"},
+ {brand:"HP",name:"Pavilion Plus 14",kind:"Laptop",price:119999,ram:"16GB",storage:"1TB SSD",display:"14-inch OLED",chip:"Intel Core Ultra",availability:"Available",image:"https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?auto=format&fit=crop&w=1000&q=85"},
+ {brand:"Dell",name:"Inspiron 14",kind:"Laptop",price:82999,ram:"8GB",storage:"512GB SSD",display:"14-inch FHD+",chip:"Intel Core i5",availability:"Available",image:"https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=1000&q=85"},
+ {brand:"HP",name:"OmniBook Ultra Flip 14",kind:"Laptop",price:159999,ram:"16GB",storage:"1TB SSD",display:"14-inch OLED",chip:"Intel Core Ultra",availability:"Limited Stock",image:"https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?auto=format&fit=crop&w=1000&q=85"},
+ {brand:"Dell",name:"XPS 13",kind:"Laptop",price:179999,ram:"16GB",storage:"512GB SSD",display:"13.4-inch display",chip:"Intel Core Ultra",availability:"Available",image:"https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=1000&q=85"}
+];
+const money = n => n ? '৳' + Number(n).toLocaleString('en-US') : 'Contact for price';
+let category='All',slideIndex=0,slideTimer;
+function imgTag(url,label,cls=''){return `<img class="${cls}" src="${url}" alt="${label}" loading="lazy" onerror="this.onerror=null;this.src=fallbackSvg('Device')">`}
+function buildSlides(){
+ const featured=[products[0],products[1],products[4],products[5],products[8]];
+ document.getElementById('slides').innerHTML=featured.map((p,i)=>`<article class="slide ${i===0?'active':''}"><div class="hero-copy"><span class="eyebrow">✦ FEATURED TECHNOLOGY</span><h1>${p.brand} <span>${p.name}</span></h1><p>Explore thoughtfully selected devices for productivity, creativity, entertainment and everyday life.</p><a class="primary" href="#products" onclick="setCategory('${p.kind}')">Explore Products →</a></div><div class="hero-visual">${imgTag(p.image,p.brand+' '+p.name)}</div></article>`).join('');
+ document.getElementById('dots').innerHTML=featured.map((_,i)=>`<button class="dot ${i===0?'active':''}" aria-label="Go to slide ${i+1}" onclick="goSlide(${i})"></button>`).join('');
+ startSlides();
+}
+function goSlide(i){const ss=[...document.querySelectorAll('.slide')],ds=[...document.querySelectorAll('.dot')];if(!ss.length)return;slideIndex=(i+ss.length)%ss.length;ss.forEach((s,n)=>s.classList.toggle('active',n===slideIndex));ds.forEach((d,n)=>d.classList.toggle('active',n===slideIndex))}
+function changeSlide(d){goSlide(slideIndex+d);startSlides()}
+function startSlides(){clearInterval(slideTimer);slideTimer=setInterval(()=>goSlide(slideIndex+1),4500)}
+function setCategory(c){category=c;document.querySelectorAll('.filters button').forEach(b=>b.classList.toggle('active',b.dataset.cat===c));renderProducts()}
+function renderProducts(){
+ const q=document.getElementById('search').value.toLowerCase();
+ const list=products.filter(p=>(category==='All'||(category==='Available'?p.availability==='Available':p.kind===category))&&(p.name+' '+p.brand).toLowerCase().includes(q));
+ document.getElementById('grid').innerHTML=list.length?list.map(p=>{const i=products.indexOf(p);return `<article class="card" onclick="openProduct(${i})"><div class="photo">${imgTag(p.image,p.brand+' '+p.name)}</div><span class="tag">${p.kind==='Phone'?'SMARTPHONE':'LAPTOP'}</span><h3>${p.brand} ${p.name}</h3><div class="price">${money(p.price)}</div><p class="spec">${p.ram} RAM · ${p.storage}<br><span class="stock ${p.availability==='Sold Out'?'no':''}">${p.availability}</span></p><button class="view" type="button">View Details</button></article>`}).join(''):'<div class="empty">No products found. Try another search.</div>';
+}
+function openProduct(i){const p=products[i];document.getElementById('details').innerHTML=`<h2>${p.brand} ${p.name}</h2><div class="price">${money(p.price)}</div>${imgTag(p.image,p.name,'bigimage')}<h3>Specifications</h3><table><tr><td>Category</td><td>${p.kind}</td></tr><tr><td>Display</td><td>${p.display||'Not specified'}</td></tr><tr><td>Processor</td><td>${p.chip||'Not specified'}</td></tr><tr><td>RAM</td><td>${p.ram}</td></tr><tr><td>Storage</td><td>${p.storage}</td></tr><tr><td>Availability</td><td>${p.availability}</td></tr></table><p class="hint">Prices and configurations are sample listing information. Please confirm the exact model, configuration, availability and current price with the seller.</p>`;document.getElementById('modal').style.display='block';document.body.style.overflow='hidden'}
+function closeModal(){document.getElementById('modal').style.display='none';document.body.style.overflow=''}
+const DB_NAME='ShazidDokanAds',STORE='ads';
+function openDB(){return new Promise((resolve,reject)=>{if(!('indexedDB'in window)){reject(new Error('This browser does not support local product storage.'));return}const req=indexedDB.open(DB_NAME,1);req.onupgradeneeded=()=>{if(!req.result.objectStoreNames.contains(STORE))req.result.createObjectStore(STORE,{keyPath:'id',autoIncrement:true})};req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)})}
+async function saveAd(ad){const db=await openDB();return new Promise((resolve,reject)=>{const tx=db.transaction(STORE,'readwrite');tx.objectStore(STORE).add(ad);tx.oncomplete=()=>resolve();tx.onerror=()=>reject(tx.error)})}
+async function getAds(){try{const db=await openDB();return await new Promise((resolve,reject)=>{const tx=db.transaction(STORE,'readonly');const req=tx.objectStore(STORE).getAll();req.onsuccess=()=>resolve(req.result.reverse());req.onerror=()=>reject(req.error)})}catch(e){return []}}
+async function deleteAd(id){const db=await openDB();return new Promise((resolve,reject)=>{const tx=db.transaction(STORE,'readwrite');tx.objectStore(STORE).delete(Number(id));tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error)})}
+function fileToDataURL(file){return new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=reject;r.readAsDataURL(file)})}
+document.getElementById('adPhotos').addEventListener('change',async e=>{
+ const files=[...e.target.files].slice(0,5),preview=document.getElementById('photoPreview');preview.innerHTML='';
+ if(e.target.files.length>5)document.getElementById('formStatus').textContent='Only the first five photos will be used.';
+ for(const f of files){if(!f.type.startsWith('image/'))continue;const url=await fileToDataURL(f);const box=document.createElement('div');box.className='preview';const im=document.createElement('img');im.src=url;im.alt='Selected product photo';box.appendChild(im);preview.appendChild(box)}
+});
+document.getElementById('adForm').addEventListener('submit',async e=>{
+ e.preventDefault();const status=document.getElementById('formStatus'),files=[...document.getElementById('adPhotos').files].slice(0,5);
+ if(!files.length){status.textContent='Please select at least one product photo.';return}
+ if(files.some(f=>!f.type.startsWith('image/'))){status.textContent='Please choose image files only.';return}
+ try{
+  status.textContent='Saving your advertisement...';
+  const photos=await Promise.all(files.map(fileToDataURL));
+  await saveAd({brand:document.getElementById('adBrand').value.trim(),model:document.getElementById('adModel').value.trim(),category:document.getElementById('adCategory').value,price:document.getElementById('adPrice').value,config:document.getElementById('adConfig').value.trim(),availability:document.getElementById('adAvailability').value,description:document.getElementById('adDescription').value.trim(),photos,createdAt:Date.now()});
+  e.target.reset();document.getElementById('photoPreview').innerHTML='';status.textContent='Your advertisement has been published on this browser.';await renderAds();
+ }catch(err){status.textContent='Could not save. Try smaller photos or another browser.'}
+});
+async function renderAds(){
+ const ads=await getAds(),wrap=document.getElementById('userAds');
+ if(!ads.length){wrap.innerHTML='<div class="empty" style="grid-column:1/-1">No community advertisements yet. Use the form above to publish the first one.</div>';return}
+ wrap.innerHTML=ads.map(ad=>`<article class="ad-card"><div class="ad-gallery">${ad.photos.map((src,i)=>`<img src="${src}" alt="${ad.brand} ${ad.model} photo ${i+1}">`).join('')}</div><span class="tag">${ad.category.toUpperCase()}</span><h3>${escapeHTML(ad.brand)} ${escapeHTML(ad.model)}</h3><div class="price">${money(ad.price)}</div><p>${escapeHTML(ad.config)}<br>${escapeHTML(ad.availability)}</p>${ad.description?`<p>${escapeHTML(ad.description)}</p>`:''}<div class="ad-actions"><button onclick="deleteMyAd(${ad.id})">Delete my ad</button></div></article>`).join('');
+}
+function escapeHTML(v){return String(v||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+async function deleteMyAd(id){if(confirm('Delete this advertisement from this browser?')){await deleteAd(id);await renderAds()}}
+document.getElementById('menuBtn').addEventListener('click',()=>document.getElementById('nav').classList.toggle('open'));
+document.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',()=>document.getElementById('nav').classList.remove('open')));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+document.getElementById('year').textContent=new Date().getFullYear();
+buildSlides();renderProducts();renderAds();
+</script>
+</body>
+</html>
